@@ -1,6 +1,7 @@
 import { Box, Container } from '@mui/material';
 import { Button } from '../../common/components/Button/Button';
 import { Checkbox } from '../../common/components/Checkbox/Checkbox';
+import { Dropdown } from '../../common/components/Dropdown/Dropdown';
 import { Navigation } from '../../common/components/Navigation/Navigation';
 import { ECheckboxType } from '../../common/types/checkbox.types';
 
@@ -27,6 +28,7 @@ function MasterPage() {
           <>
             <Button>Click me!</Button>
             <Checkbox label='Check me' checkboxType={ECheckboxType.WithLabel} />
+            <Dropdown options={[]} />
           </>
         </Container>
       </Box>

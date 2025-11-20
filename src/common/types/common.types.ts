@@ -1,0 +1,7 @@
+export enum ECommonSize {
+  Small = 'small',
+  Medium = 'medium',
+  Large = 'large',
+}
+
+export type TSmallOrMediumSize = Exclude<ECommonSize, ECommonSize.Large>;

@@ -6,17 +6,14 @@ import MuiTooltip from '@mui/material/Tooltip';
 import { useTheme } from '@mui/material/styles';
 import { Box } from '@mui/material';
 import { ReactNode } from 'react';
-import {
-  ECheckboxColor,
-  ECheckboxSize,
-  ECheckboxType,
-} from '../../types/checkbox.types';
+import { ECheckboxColor, ECheckboxType } from '../../types/checkbox.types';
+import { ECommonSize } from '../../types/common.types';
 import { ELabelPlacement } from '../../types/label.types';
 import { ETooltipPlacement } from '../../types/tooltip.types';
 import { useCheckboxStylesService } from './services/useCheckboxStylesService';
 
 interface ICheckboxProps extends Omit<MuiCheckboxProps, 'size' | 'color'> {
-  checkboxSize?: ECheckboxSize;
+  checkboxSize?: ECommonSize;
   checkboxColor?: ECheckboxColor;
   checkboxType?: ECheckboxType;
   label?: ReactNode;
@@ -31,7 +28,7 @@ interface ICheckboxProps extends Omit<MuiCheckboxProps, 'size' | 'color'> {
 }
 
 export const Checkbox = ({
-  checkboxSize = ECheckboxSize.Medium,
+  checkboxSize = ECommonSize.Medium,
   checkboxColor = ECheckboxColor.Primary,
   checkboxType = ECheckboxType.Default,
   label,

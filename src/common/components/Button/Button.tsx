@@ -4,18 +4,18 @@ import classnames from 'classnames';
 import { ReactNode } from 'react';
 import {
   EButtonColor,
-  EButtonSize,
   EButtonType,
   EButtonVariant,
   EIconPosition,
 } from '../../types/button.types';
+import { ECommonSize } from '../../types/common.types';
 import { ETooltipPlacement } from '../../types/tooltip.types';
 
 import styles from './Button.module.scss';
 
 interface IButtonProps
   extends Omit<MuiButtonProps, 'size' | 'variant' | 'color'> {
-  buttonSize?: EButtonSize;
+  buttonSize?: ECommonSize;
   buttonVariant?: EButtonVariant;
   buttonColor?: EButtonColor;
   buttonType?: EButtonType;
@@ -31,7 +31,7 @@ interface IButtonProps
 }
 
 export const Button = ({
-  buttonSize = EButtonSize.Medium,
+  buttonSize = ECommonSize.Medium,
   buttonVariant = EButtonVariant.Contained,
   buttonColor = EButtonColor.Primary,
   buttonType = EButtonType.Common,
@@ -45,7 +45,7 @@ export const Button = ({
   additionalClickHandler,
   ...muiProps
 }: IButtonProps) => {
-  const { Small, Medium, Large } = EButtonSize;
+  const { Small, Medium, Large } = ECommonSize;
   const { Navigation, Common, Dark, Narrow, WithIcon } = EButtonType;
   const { Start, End } = EIconPosition;
 

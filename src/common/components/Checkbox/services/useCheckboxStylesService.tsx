@@ -1,12 +1,9 @@
 import { useTheme } from '@mui/material/styles';
-import {
-  ECheckboxColor,
-  ECheckboxSize,
-  ECheckboxType,
-} from '../../../types/checkbox.types';
+import { ECheckboxColor, ECheckboxType } from '../../../types/checkbox.types';
+import { ECommonSize } from '../../../types/common.types';
 
 export function useCheckboxStylesService() {
-  const { Small, Medium, Large } = ECheckboxSize;
+  const { Small, Medium, Large } = ECommonSize;
   const { Primary, Secondary, Error, Default } = ECheckboxColor;
 
   const theme = useTheme();
