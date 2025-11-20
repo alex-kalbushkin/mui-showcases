@@ -13,8 +13,6 @@
     }
 
     &.common {
-      background-color: #1976d2;
-      color: #ffffff;
       text-transform: none;
       font-weight: 500;
       padding: 10px 24px;
@@ -22,6 +20,18 @@
       &:hover {
         background-color: #1565c0;
       }
+    }
+
+    &.narrow {
+      min-width: auto;
+      padding: 6px 16px;
+      text-transform: none;
+    }
+
+    &.withIcon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
 
     &.dark {
@@ -35,18 +45,6 @@
         background-color: rgba(255, 255, 255, 0.08);
         border-color: rgba(255, 255, 255, 0.5);
       }
-    }
-
-    &.narrow {
-      min-width: auto;
-      padding: 6px 16px;
-      text-transform: none;
-    }
-
-    &.with-icon {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
     }
 
     &.small {

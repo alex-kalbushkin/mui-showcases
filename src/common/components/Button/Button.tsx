@@ -46,8 +46,6 @@ export const Button = ({
   ...muiProps
 }: IButtonProps) => {
   const { Small, Medium, Large } = EButtonSize;
-  const { Contained, Outlined, Text } = EButtonVariant;
-  const { Primary, Secondary, Error } = EButtonColor;
   const { Navigation, Common, Dark, Narrow, WithIcon } = EButtonType;
   const { Start, End } = EIconPosition;
 
@@ -55,12 +53,6 @@ export const Button = ({
     [styles.small]: buttonSize === Small,
     [styles.medium]: buttonSize === Medium,
     [styles.large]: buttonSize === Large,
-    [styles.contained]: buttonVariant === Contained,
-    [styles.outlined]: buttonVariant === Outlined,
-    [styles.text]: buttonVariant === Text,
-    [styles.primary]: buttonColor === Primary,
-    [styles.secondary]: buttonColor === Secondary,
-    [styles.error]: buttonColor === Error,
     [styles.navigation]: buttonType === Navigation,
     [styles.common]: buttonType === Common,
     [styles.dark]: buttonType === Dark,
