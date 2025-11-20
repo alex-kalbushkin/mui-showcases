@@ -4,14 +4,24 @@ import {
 } from '@mui/material/styles';
 
 const PRIMARY_COLOR: SimplePaletteColorOptions = {
-  main: '#ffffff',
-  contrastText: '#000000',
+  main: '#1976d2',
+  light: '#42a5f5',
+  dark: '#1565c0',
+  contrastText: '#ffffff',
 };
 
 export const theme = createTheme({
   palette: {
     primary: PRIMARY_COLOR,
     mode: 'dark',
+    background: {
+      default: '#121212',
+      paper: '#1e1e1e',
+    },
+    text: {
+      primary: '#ffffff',
+      secondary: 'rgba(255, 255, 255, 0.7)',
+    },
   },
 
   typography: {
@@ -56,13 +66,19 @@ export const theme = createTheme({
     MuiButton: {
       styleOverrides: {
         root: {
-          color: 'rgba(0, 0, 0, 0.87)',
+          color: '#ffffff',
           padding: 6,
           boxSizing: 'border-box',
           minWidth: 0,
         },
         outlined: {
           padding: 6,
+          borderColor: '#ffffff',
+          color: '#ffffff',
+          '&:hover': {
+            borderColor: '#ffffff',
+            backgroundColor: 'rgba(255, 255, 255, 0.08)',
+          },
         },
         sizeSmall: {
           minWidth: 'auto',
@@ -71,6 +87,10 @@ export const theme = createTheme({
         },
         containedPrimary: {
           color: '#ffffff',
+          backgroundColor: '#1976d2',
+          '&:hover': {
+            backgroundColor: '#1565c0',
+          },
         },
       },
     },
@@ -78,9 +98,13 @@ export const theme = createTheme({
     MuiToggleButton: {
       styleOverrides: {
         root: {
+          color: 'rgba(255, 255, 255, 0.7)',
           '&.Mui-selected': {
-            color: 'rgba(0, 0, 0, 0.54)',
-            backgroundColor: 'rgba(0, 0, 0, 0.12)',
+            color: '#ffffff',
+            backgroundColor: '#1976d2',
+            '&:hover': {
+              backgroundColor: '#1565c0',
+            },
           },
         },
       },
@@ -100,10 +124,23 @@ export const theme = createTheme({
 
     MuiOutlinedInput: {
       styleOverrides: {
+        root: {
+          color: '#ffffff',
+          '& .MuiOutlinedInput-notchedOutline': {
+            borderColor: 'rgba(255, 255, 255, 0.23)',
+          },
+          '&:hover .MuiOutlinedInput-notchedOutline': {
+            borderColor: 'rgba(255, 255, 255, 0.5)',
+          },
+          '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+            borderColor: '#1976d2',
+          },
+        },
         input: {
           height: '1.1876em',
           paddingTop: 14,
           paddingBottom: 14,
+          color: '#ffffff',
         },
         multiline: {
           paddingTop: 14,
@@ -159,18 +196,39 @@ export const theme = createTheme({
       },
     },
 
-    MuiDialog: {
-      styleOverrides: {
-        paper: {
-          overflowY: 'hidden',
-        },
-      },
-    },
-
     MuiRadio: {
       styleOverrides: {
         root: {
-          color: '#4d4d4d',
+          color: 'rgba(255, 255, 255, 0.7)',
+          '&.Mui-checked': {
+            color: '#1976d2',
+          },
+        },
+      },
+    },
+    MuiCheckbox: {
+      styleOverrides: {
+        root: {
+          color: 'rgba(255, 255, 255, 0.7)',
+          '&.Mui-checked': {
+            color: '#1976d2',
+          },
+        },
+      },
+    },
+    MuiSwitch: {
+      styleOverrides: {
+        switchBase: {
+          color: 'rgba(255, 255, 255, 0.7)',
+          '&.Mui-checked': {
+            color: '#1976d2',
+          },
+          '&.Mui-checked + .MuiSwitch-track': {
+            backgroundColor: '#1976d2',
+          },
+        },
+        track: {
+          backgroundColor: 'rgba(255, 255, 255, 0.3)',
         },
       },
     },
@@ -178,7 +236,40 @@ export const theme = createTheme({
     MuiAccordionSummary: {
       styleOverrides: {
         expandIconWrapper: {
-          color: '#000000',
+          color: '#ffffff',
+        },
+      },
+    },
+    MuiPaper: {
+      styleOverrides: {
+        root: {
+          backgroundColor: '#1e1e1e',
+          color: '#ffffff',
+        },
+      },
+    },
+    MuiCard: {
+      styleOverrides: {
+        root: {
+          backgroundColor: '#1e1e1e',
+          color: '#ffffff',
+        },
+      },
+    },
+    MuiAlert: {
+      styleOverrides: {
+        standardInfo: {
+          backgroundColor: '#1976d2',
+          color: '#ffffff',
+        },
+      },
+    },
+    MuiDialog: {
+      styleOverrides: {
+        paper: {
+          overflowY: 'hidden',
+          backgroundColor: '#1e1e1e',
+          color: '#ffffff',
         },
       },
     },

@@ -1,0 +1,70 @@
+.buttonContainer {
+  .customButton {
+    &.navigation {
+      color: #ffffff;
+      text-transform: none;
+      font-weight: 400;
+      padding: 8px 16px;
+      min-width: auto;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+      }
+    }
+
+    &.common {
+      background-color: #1976d2;
+      color: #ffffff;
+      text-transform: none;
+      font-weight: 500;
+      padding: 10px 24px;
+
+      &:hover {
+        background-color: #1565c0;
+      }
+    }
+
+    &.dark {
+      background-color: #1e1e1e;
+      color: #ffffff;
+      text-transform: none;
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.23);
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.5);
+      }
+    }
+
+    &.narrow {
+      min-width: auto;
+      padding: 6px 16px;
+      text-transform: none;
+    }
+
+    &.with-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    &.small {
+      padding: 4px 12px;
+      font-size: 0.8125rem;
+      min-height: 28px;
+    }
+
+    &.medium {
+      padding: 6px 16px;
+      font-size: 0.875rem;
+      min-height: 36px;
+    }
+
+    &.large {
+      padding: 10px 24px;
+      font-size: 0.9375rem;
+      min-height: 44px;
+    }
+  }
+}

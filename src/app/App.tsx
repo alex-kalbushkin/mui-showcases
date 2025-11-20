@@ -1,15 +1,22 @@
-import { Container, Typography } from '@mui/material';
+import CssBaseline from '@mui/material/CssBaseline';
+import { StyledEngineProvider } from '@mui/material/styles';
+import { ThemeProvider } from '@mui/material/styles';
+import { StrictMode } from 'react';
+import MasterPage from '../pages/MasterPage/MasterPage';
+import { theme } from './theme';
+
+import './index.css';
 
 function App() {
   return (
-    <Container maxWidth='lg'>
-      <Typography variant='h3' component='h1' gutterBottom>
-        Material-UI Components Showcase
-      </Typography>
-      <Typography variant='body1'>
-        Welcome to the Material-UI components showcase application.
-      </Typography>
-    </Container>
+    <StrictMode>
+      <StyledEngineProvider injectFirst>
+        <ThemeProvider theme={theme}>
+          <CssBaseline />
+          <MasterPage />
+        </ThemeProvider>
+      </StyledEngineProvider>
+    </StrictMode>
   );
 }
 
