@@ -1,6 +1,8 @@
 import { Box, Container } from '@mui/material';
-import { Navigation } from '../../common/components/Navigation/Navigation';
 import { Button } from '../../common/components/Button/Button';
+import { Checkbox } from '../../common/components/Checkbox/Checkbox';
+import { Navigation } from '../../common/components/Navigation/Navigation';
+import { ECheckboxType } from '../../common/types/checkbox.types';
 
 function MasterPage() {
   return (
@@ -22,7 +24,10 @@ function MasterPage() {
         }}
       >
         <Container maxWidth='lg' sx={{ py: 4 }}>
-          <Button>Click me!</Button>
+          <>
+            <Button>Click me!</Button>
+            <Checkbox label='Check me' checkboxType={ECheckboxType.WithLabel} />
+          </>
         </Container>
       </Box>
     </Box>
