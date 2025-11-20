@@ -1,0 +1,76 @@
+.dialogContainer {
+  .dialogPaper {
+    background-color: #1e1e1e;
+    color: #ffffff;
+    border-radius: 4px;
+
+    &.small {
+      min-width: 300px;
+      max-width: 400px;
+    }
+
+    &.medium {
+      min-width: 400px;
+      max-width: 600px;
+    }
+
+    &.large {
+      min-width: 600px;
+      max-width: 900px;
+    }
+
+    &.confirmation {
+      min-width: 300px;
+      max-width: 400px;
+    }
+
+    &.form {
+      min-width: 400px;
+      max-width: 600px;
+    }
+  }
+}
+
+.dialogTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+  .titleText {
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 500;
+    flex: 1;
+  }
+
+  .closeButton {
+    margin-left: auto;
+    padding: 4px;
+  }
+}
+
+.dialogContent {
+  padding: 24px;
+  color: #ffffff;
+
+  .contentText {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+}
+
+.dialogActions {
+  padding: 8px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+
+  button {
+    margin-left: 0;
+  }
+}
