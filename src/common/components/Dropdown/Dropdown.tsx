@@ -5,7 +5,6 @@ import {
   FormControl,
   InputLabel,
 } from '@mui/material';
-import MuiTooltip from '@mui/material/Tooltip';
 import classnames from 'classnames';
 import { ReactNode } from 'react';
 import {
@@ -15,6 +14,7 @@ import {
   TDropdownChangeEvent,
 } from '../../types/dropdown.types';
 import { ETooltipPlacement } from '../../types/tooltip.types';
+import { TooltipWithChild } from '../TooltipWithChild/TooltipWithChild';
 
 import styles from './Dropdown.module.scss';
 import { ECommonSize, TSmallOrMediumSize } from '../../types/common.types';
@@ -92,46 +92,42 @@ export const Dropdown = ({
         </InputLabel>
       )}
 
-      <MuiTooltip
-        title={tooltip}
-        aria-label={tooltip}
-        disableHoverListener={!tooltip}
-        enterDelay={tooltipDelayTime || 500}
-        placement={tooltipPlacement || ETooltipPlacement.Bottom}
+      <TooltipWithChild
+        tooltip={tooltip}
+        tooltipDelayTime={tooltipDelayTime}
+        tooltipPlacement={tooltipPlacement}
       >
-        <div className={styles.dropdownContainer}>
-          <Select
-            {...muiProps}
-            variant={dropdownVariant}
-            color={dropdownColor}
-            size={dropdownSize}
-            className={classnames(
-              styles.customDropdown,
-              dropdownCalculatedClassnames,
-              className
-            )}
-            onChange={(event, child) => {
-              muiProps.onChange?.(event, child);
-              additionalChangeHandler?.(event, child);
-            }}
-          >
-            {placeholder && (
-              <MenuItem value='' disabled>
-                {placeholder}
-              </MenuItem>
-            )}
-            {options.map((option) => (
-              <MenuItem
-                key={option.value}
-                value={option.value}
-                disabled={option.disabled}
-              >
-                {option.label}
-              </MenuItem>
-            ))}
-          </Select>
-        </div>
-      </MuiTooltip>
+        <Select
+          {...muiProps}
+          variant={dropdownVariant}
+          color={dropdownColor}
+          size={dropdownSize}
+          className={classnames(
+            styles.customDropdown,
+            dropdownCalculatedClassnames,
+            className
+          )}
+          onChange={(event, child) => {
+            muiProps.onChange?.(event, child);
+            additionalChangeHandler?.(event, child);
+          }}
+        >
+          {placeholder && (
+            <MenuItem value='' disabled>
+              {placeholder}
+            </MenuItem>
+          )}
+          {options.map((option) => (
+            <MenuItem
+              key={option.value}
+              value={option.value}
+              disabled={option.disabled}
+            >
+              {option.label}
+            </MenuItem>
+          ))}
+        </Select>
+      </TooltipWithChild>
     </FormControl>
   );
 };

@@ -1,5 +1,4 @@
 import MuiButton, { ButtonProps as MuiButtonProps } from '@mui/material/Button';
-import MuiTooltip from '@mui/material/Tooltip';
 import classnames from 'classnames';
 import { ReactNode } from 'react';
 import {
@@ -10,6 +9,7 @@ import {
 } from '../../types/button.types';
 import { ECommonSize } from '../../types/common.types';
 import { ETooltipPlacement } from '../../types/tooltip.types';
+import { TooltipWithChild } from '../TooltipWithChild/TooltipWithChild';
 
 import styles from './Button.module.scss';
 
@@ -64,39 +64,35 @@ export const Button = ({
   const endIcon = icon && iconPosition === End ? icon : undefined;
 
   return (
-    <MuiTooltip
-      title={tooltip || ''}
-      aria-label={tooltip}
-      disableHoverListener={!tooltip}
-      enterDelay={tooltipDelayTime || 500}
-      placement={tooltipPlacement || ETooltipPlacement.Bottom}
+    <TooltipWithChild
+      tooltip={tooltip}
+      tooltipDelayTime={tooltipDelayTime}
+      tooltipPlacement={tooltipPlacement}
     >
-      <div className={styles.buttonContainer}>
-        <MuiButton
-          {...muiProps}
-          variant={buttonVariant}
-          color={buttonColor}
-          size={buttonSize}
-          sx={{
-            '&.MuiButton-root': {
-              margin: 0,
-            },
-          }}
-          className={classnames(
-            styles.customButton,
-            buttonCalculatedClassnames,
-            className
-          )}
-          startIcon={startIcon}
-          endIcon={endIcon}
-          onClick={(event) => {
-            muiProps.onClick?.(event);
-            additionalClickHandler?.(event);
-          }}
-        >
-          {children}
-        </MuiButton>
-      </div>
-    </MuiTooltip>
+      <MuiButton
+        {...muiProps}
+        variant={buttonVariant}
+        color={buttonColor}
+        size={buttonSize}
+        sx={{
+          '&.MuiButton-root': {
+            margin: 0,
+          },
+        }}
+        className={classnames(
+          styles.customButton,
+          buttonCalculatedClassnames,
+          className
+        )}
+        startIcon={startIcon}
+        endIcon={endIcon}
+        onClick={(event) => {
+          muiProps.onClick?.(event);
+          additionalClickHandler?.(event);
+        }}
+      >
+        {children}
+      </MuiButton>
+    </TooltipWithChild>
   );
 };

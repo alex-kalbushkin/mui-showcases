@@ -1,102 +1,97 @@
-.inputContainer {
-  display: inline-flex;
-  align-items: center;
+.customInput {
+  &.small {
+    .MuiInputBase-input {
+      padding: 4px 12px;
+      font-size: 0.8125rem;
+      min-height: 28px;
+    }
+  }
 
-  .customInput {
-    &.small {
-      .MuiInputBase-input {
-        padding: 4px 12px;
-        font-size: 0.8125rem;
-        min-height: 28px;
+  &.medium {
+    .MuiInputBase-input {
+      padding: 6px 16px;
+      font-size: 0.875rem;
+      min-height: 36px;
+    }
+  }
+
+  &.filled {
+    .MuiFilledInput-root {
+      background-color: #1e1e1e;
+      color: #ffffff;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+      }
+
+      &.Mui-focused {
+        background-color: rgba(255, 255, 255, 0.12);
+      }
+    }
+  }
+
+  &.primary {
+    .MuiOutlinedInput-root,
+    .MuiFilledInput-root,
+    .MuiInput-root {
+      color: #ffffff;
+
+      &.Mui-focused {
+        border-color: #1976d2;
       }
     }
 
-    &.medium {
-      .MuiInputBase-input {
-        padding: 6px 16px;
-        font-size: 0.875rem;
-        min-height: 36px;
+    .MuiInputLabel-root {
+      color: rgba(255, 255, 255, 0.7);
+
+      &.Mui-focused {
+        color: #1976d2;
+      }
+    }
+  }
+
+  &.secondary {
+    .MuiOutlinedInput-root,
+    .MuiFilledInput-root,
+    .MuiInput-root {
+      color: #ffffff;
+
+      &.Mui-focused {
+        border-color: #42a5f5;
       }
     }
 
-    &.filled {
-      .MuiFilledInput-root {
-        background-color: #1e1e1e;
-        color: #ffffff;
+    .MuiInputLabel-root {
+      color: rgba(255, 255, 255, 0.7);
 
-        &:hover {
-          background-color: rgba(255, 255, 255, 0.08);
-        }
+      &.Mui-focused {
+        color: #42a5f5;
+      }
+    }
+  }
 
-        &.Mui-focused {
-          background-color: rgba(255, 255, 255, 0.12);
-        }
+  &.error {
+    .MuiOutlinedInput-root,
+    .MuiFilledInput-root,
+    .MuiInput-root {
+      color: #ffffff;
+
+      &.Mui-focused {
+        border-color: #d32f2f;
       }
     }
 
-    &.primary {
-      .MuiOutlinedInput-root,
-      .MuiFilledInput-root,
-      .MuiInput-root {
-        color: #ffffff;
+    .MuiInputLabel-root {
+      color: rgba(255, 255, 255, 0.7);
 
-        &.Mui-focused {
-          border-color: #1976d2;
-        }
-      }
-
-      .MuiInputLabel-root {
-        color: rgba(255, 255, 255, 0.7);
-
-        &.Mui-focused {
-          color: #1976d2;
-        }
+      &.Mui-focused {
+        color: #d32f2f;
       }
     }
+  }
 
-    &.secondary {
-      .MuiOutlinedInput-root,
-      .MuiFilledInput-root,
-      .MuiInput-root {
-        color: #ffffff;
-
-        &.Mui-focused {
-          border-color: #42a5f5;
-        }
-      }
-
-      .MuiInputLabel-root {
-        color: rgba(255, 255, 255, 0.7);
-
-        &.Mui-focused {
-          color: #42a5f5;
-        }
-      }
-    }
-
-    &.error {
-      .MuiOutlinedInput-root,
-      .MuiFilledInput-root,
-      .MuiInput-root {
-        color: #ffffff;
-
-        &.Mui-focused {
-          border-color: #d32f2f;
-        }
-      }
-
-      .MuiInputLabel-root {
-        color: rgba(255, 255, 255, 0.7);
-
-        &.Mui-focused {
-          color: #d32f2f;
-        }
-      }
-    }
-
-    &.withLabel {
-      margin-top: 16px;
-    }
+  &.withLabel {
+    margin-top: 16px;
   }
 }
 

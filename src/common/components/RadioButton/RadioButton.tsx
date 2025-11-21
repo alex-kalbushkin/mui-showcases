@@ -1,8 +1,6 @@
 import MuiRadio, { RadioProps as MuiRadioProps } from '@mui/material/Radio';
 import MuiFormControlLabel from '@mui/material/FormControlLabel';
-import MuiTooltip from '@mui/material/Tooltip';
 import { useTheme } from '@mui/material/styles';
-import { Box } from '@mui/material';
 import { ReactNode } from 'react';
 import {
   ERadioButtonColor,
@@ -11,6 +9,7 @@ import {
 import { ECommonSize, TSmallOrMediumSize } from '../../types/common.types';
 import { ELabelPlacement } from '../../types/label.types';
 import { ETooltipPlacement } from '../../types/tooltip.types';
+import { TooltipWithChild } from '../TooltipWithChild/TooltipWithChild';
 import { useRadioButtonStylesService } from './services/useRadioButtonStylesService';
 
 interface IRadioButtonProps extends Omit<MuiRadioProps, 'size' | 'color'> {
@@ -48,39 +47,30 @@ export const RadioButton = ({
   const { sizeStyles, colorStyles, typeStyles } = useRadioButtonStylesService();
 
   const RadioButtonElement = (
-    <MuiTooltip
-      title={tooltip}
-      aria-label={tooltip}
-      disableHoverListener={!tooltip}
-      enterDelay={tooltipDelayTime || 500}
-      placement={tooltipPlacement || ETooltipPlacement.Bottom}
+    <TooltipWithChild
+      tooltip={tooltip}
+      tooltipDelayTime={tooltipDelayTime}
+      tooltipPlacement={tooltipPlacement}
     >
-      <Box
+      <MuiRadio
+        {...muiProps}
+        color={radioButtonColor}
+        size={radioButtonSize}
+        className={className}
         sx={{
-          display: 'inline-flex',
-          alignItems: 'center',
+          margin: 0,
+          ...sizeStyles[radioButtonSize],
+          ...colorStyles[radioButtonColor],
+          ...(radioButtonType === ERadioButtonType.WithLabel
+            ? typeStyles[WithLabel]
+            : {}),
         }}
-      >
-        <MuiRadio
-          {...muiProps}
-          color={radioButtonColor}
-          size={radioButtonSize}
-          className={className}
-          sx={{
-            margin: 0,
-            ...sizeStyles[radioButtonSize],
-            ...colorStyles[radioButtonColor],
-            ...(radioButtonType === ERadioButtonType.WithLabel
-              ? typeStyles[WithLabel]
-              : {}),
-          }}
-          onChange={(event, checked) => {
-            muiProps.onChange?.(event, checked);
-            additionalChangeHandler?.(event, checked);
-          }}
-        />
-      </Box>
-    </MuiTooltip>
+        onChange={(event, checked) => {
+          muiProps.onChange?.(event, checked);
+          additionalChangeHandler?.(event, checked);
+        }}
+      />
+    </TooltipWithChild>
   );
 
   if (radioButtonType === WithLabel && label) {

@@ -2,14 +2,13 @@ import MuiCheckbox, {
   CheckboxProps as MuiCheckboxProps,
 } from '@mui/material/Checkbox';
 import MuiFormControlLabel from '@mui/material/FormControlLabel';
-import MuiTooltip from '@mui/material/Tooltip';
 import { useTheme } from '@mui/material/styles';
-import { Box } from '@mui/material';
 import { ReactNode } from 'react';
 import { ECheckboxColor, ECheckboxType } from '../../types/checkbox.types';
 import { ECommonSize } from '../../types/common.types';
 import { ELabelPlacement } from '../../types/label.types';
 import { ETooltipPlacement } from '../../types/tooltip.types';
+import { TooltipWithChild } from '../TooltipWithChild/TooltipWithChild';
 import { useCheckboxStylesService } from './services/useCheckboxStylesService';
 
 interface ICheckboxProps extends Omit<MuiCheckboxProps, 'size' | 'color'> {
@@ -47,39 +46,30 @@ export const Checkbox = ({
   const { sizeStyles, colorStyles, typeStyles } = useCheckboxStylesService();
 
   const CheckboxElement = (
-    <MuiTooltip
-      title={tooltip}
-      aria-label={tooltip}
-      disableHoverListener={!tooltip}
-      enterDelay={tooltipDelayTime || 500}
-      placement={tooltipPlacement || ETooltipPlacement.Bottom}
+    <TooltipWithChild
+      tooltip={tooltip}
+      tooltipDelayTime={tooltipDelayTime}
+      tooltipPlacement={tooltipPlacement}
     >
-      <Box
+      <MuiCheckbox
+        {...muiProps}
+        color={checkboxColor}
+        size={checkboxSize}
+        className={className}
         sx={{
-          display: 'inline-flex',
-          alignItems: 'center',
+          margin: 0,
+          ...sizeStyles[checkboxSize],
+          ...colorStyles[checkboxColor],
+          ...(checkboxType === ECheckboxType.WithLabel
+            ? typeStyles[WithLabel]
+            : {}),
         }}
-      >
-        <MuiCheckbox
-          {...muiProps}
-          color={checkboxColor}
-          size={checkboxSize}
-          className={className}
-          sx={{
-            margin: 0,
-            ...sizeStyles[checkboxSize],
-            ...colorStyles[checkboxColor],
-            ...(checkboxType === ECheckboxType.WithLabel
-              ? typeStyles[WithLabel]
-              : {}),
-          }}
-          onChange={(event, checked) => {
-            muiProps.onChange?.(event, checked);
-            additionalChangeHandler?.(event, checked);
-          }}
-        />
-      </Box>
-    </MuiTooltip>
+        onChange={(event, checked) => {
+          muiProps.onChange?.(event, checked);
+          additionalChangeHandler?.(event, checked);
+        }}
+      />
+    </TooltipWithChild>
   );
 
   if (checkboxType === WithLabel && label) {

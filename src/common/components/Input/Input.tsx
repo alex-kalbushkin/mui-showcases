@@ -3,7 +3,6 @@ import {
   TextField,
   FormControl,
 } from '@mui/material';
-import MuiTooltip from '@mui/material/Tooltip';
 import classnames from 'classnames';
 import {
   EInputColor,
@@ -13,6 +12,7 @@ import {
 } from '../../types/input.types';
 import { ETooltipPlacement } from '../../types/tooltip.types';
 import { ECommonSize, TSmallOrMediumSize } from '../../types/common.types';
+import { TooltipWithChild } from '../TooltipWithChild/TooltipWithChild';
 
 import styles from './Input.module.scss';
 
@@ -65,33 +65,29 @@ export const Input = ({
       variant={inputVariant}
       size={inputSize}
     >
-      <MuiTooltip
-        title={tooltip}
-        aria-label={tooltip}
-        disableHoverListener={!tooltip}
-        enterDelay={tooltipDelayTime || 500}
-        placement={tooltipPlacement || ETooltipPlacement.Bottom}
+      <TooltipWithChild
+        tooltip={tooltip}
+        tooltipDelayTime={tooltipDelayTime}
+        tooltipPlacement={tooltipPlacement}
       >
-        <div className={styles.inputContainer}>
-          <TextField
-            {...muiProps}
-            variant={inputVariant}
-            color={inputColor}
-            size={inputSize}
-            label={label && inputType === WithLabel ? label : undefined}
-            placeholder={placeholder}
-            className={classnames(
-              styles.customInput,
-              inputCalculatedClassnames,
-              className
-            )}
-            onChange={(event) => {
-              muiProps.onChange?.(event);
-              additionalChangeHandler?.(event);
-            }}
-          />
-        </div>
-      </MuiTooltip>
+        <TextField
+          {...muiProps}
+          variant={inputVariant}
+          color={inputColor}
+          size={inputSize}
+          label={label && inputType === WithLabel ? label : undefined}
+          placeholder={placeholder}
+          className={classnames(
+            styles.customInput,
+            inputCalculatedClassnames,
+            className
+          )}
+          onChange={(event) => {
+            muiProps.onChange?.(event);
+            additionalChangeHandler?.(event);
+          }}
+        />
+      </TooltipWithChild>
     </FormControl>
   );
 };
