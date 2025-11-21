@@ -52,7 +52,7 @@ export const Checkbox = ({
       aria-label={tooltip}
       disableHoverListener={!tooltip}
       enterDelay={tooltipDelayTime || 500}
-      placement={tooltipPlacement || 'bottom'}
+      placement={tooltipPlacement || ETooltipPlacement.Bottom}
     >
       <Box
         sx={{

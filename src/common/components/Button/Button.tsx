@@ -69,7 +69,7 @@ export const Button = ({
       aria-label={tooltip}
       disableHoverListener={!tooltip}
       enterDelay={tooltipDelayTime || 500}
-      placement={tooltipPlacement || 'bottom'}
+      placement={tooltipPlacement || ETooltipPlacement.Bottom}
     >
       <div className={styles.buttonContainer}>
         <MuiButton
