@@ -30,6 +30,9 @@ export const HOVER_OVERLAY_DARK = 'rgba(255, 255, 255, 0.3)';
 // Error Colors
 export const ERROR_MAIN = '#d32f2f';
 
+// Success Colors
+export const SUCCESS_MAIN = '#4caf50';
+
 // Color Object for easier access
 export const COLORS = {
   primary: {
@@ -58,5 +61,8 @@ export const COLORS = {
   },
   error: {
     main: ERROR_MAIN,
+  },
+  success: {
+    main: SUCCESS_MAIN,
   },
 };
