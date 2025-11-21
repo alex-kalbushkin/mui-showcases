@@ -80,6 +80,7 @@ export const Dropdown = ({
       className={styles.formControl}
       variant={dropdownVariant}
       size={dropdownSize}
+      fullWidth
     >
       {label && dropdownType === WithLabel && (
         <InputLabel

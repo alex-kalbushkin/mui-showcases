@@ -64,6 +64,7 @@ export const Input = ({
       className={styles.formControl}
       variant={inputVariant}
       size={inputSize}
+      fullWidth
     >
       <TooltipWithChild
         tooltip={tooltip}

@@ -1,112 +1,86 @@
 @use '../../styles/colors.variables' as colors;
 
-.customInput {
-  &.small {
-    .MuiInputBase-input {
-      padding: 4px 12px;
-      font-size: 0.8125rem;
-      min-height: 28px;
-    }
-  }
-
-  &.medium {
-    .MuiInputBase-input {
-      padding: 6px 16px;
-      font-size: 0.875rem;
-      min-height: 36px;
-    }
-  }
-
-  &.filled {
-    .MuiFilledInput-root {
-      background-color: colors.$background-paper;
-      color: colors.$text-primary;
-
-      &:hover {
-        background-color: colors.$hover-overlay-light;
-      }
-
-      &.Mui-focused {
-        background-color: colors.$hover-overlay-medium;
-      }
-    }
-  }
-
-  &.primary {
-    .MuiOutlinedInput-root,
-    .MuiFilledInput-root,
-    .MuiInput-root {
-      color: colors.$text-primary;
-
-      &.Mui-focused {
-        border-color: colors.$primary-main;
-      }
-    }
-
-    .MuiInputLabel-root {
-      color: colors.$text-secondary;
-
-      &.Mui-focused {
-        color: colors.$primary-main;
-      }
-    }
-  }
-
-  &.secondary {
-    .MuiOutlinedInput-root,
-    .MuiFilledInput-root,
-    .MuiInput-root {
-      color: colors.$text-primary;
-
-      &.Mui-focused {
-        border-color: colors.$primary-light;
-      }
-    }
-
-    .MuiInputLabel-root {
-      color: colors.$text-secondary;
-
-      &.Mui-focused {
-        color: colors.$primary-light;
-      }
-    }
-  }
-
-  &.error {
-    .MuiOutlinedInput-root,
-    .MuiFilledInput-root,
-    .MuiInput-root {
-      color: colors.$text-primary;
-
-      &.Mui-focused {
-        border-color: colors.$error-main;
-      }
-    }
-
-    .MuiInputLabel-root {
-      color: colors.$text-secondary;
-
-      &.Mui-focused {
-        color: colors.$error-main;
-      }
-    }
-  }
-
-  &.withLabel {
-    margin-top: 16px;
-  }
-}
-
 .formControl {
   margin: 0;
   min-width: 120px;
 
-  .inputLabel {
-    color: colors.$text-secondary;
-    font-size: 0.875rem;
+  .customInput {
+    :global(.MuiInputLabel-root),
+    :global(.MuiInputLabel-root.MuiInputLabel-shrink),
+    :global(.MuiInputLabel-root.MuiInputLabel-animated),
+    :global(.MuiInputLabel-root.MuiInputLabel-outlined) {
+      top: -4px;
+    }
 
-    &.Mui-focused {
-      color: colors.$primary-main;
+    &.small {
+      .MuiInputBase-input {
+        padding: 4px 12px;
+        font-size: 0.8125rem;
+        min-height: 28px;
+      }
+    }
+
+    &.medium {
+      .MuiInputBase-input {
+        padding: 14px 16px;
+        font-size: 0.875rem;
+        min-height: 36px;
+      }
+    }
+
+    &.filled {
+      .MuiFilledInput-root {
+        background-color: colors.$background-paper;
+        color: colors.$text-primary;
+
+        &:hover {
+          background-color: colors.$hover-overlay-light;
+        }
+
+        &.Mui-focused {
+          background-color: colors.$hover-overlay-medium;
+        }
+      }
+    }
+
+    &.primary {
+      .MuiOutlinedInput-root,
+      .MuiFilledInput-root,
+      .MuiInput-root {
+        color: colors.$text-primary;
+
+        &.Mui-focused {
+          border-color: colors.$primary-main;
+        }
+      }
+    }
+
+    &.secondary {
+      .MuiOutlinedInput-root,
+      .MuiFilledInput-root,
+      .MuiInput-root {
+        color: colors.$text-primary;
+
+        &.Mui-focused {
+          border-color: colors.$primary-light;
+        }
+      }
+    }
+
+    &.error {
+      .MuiOutlinedInput-root,
+      .MuiFilledInput-root,
+      .MuiInput-root {
+        color: colors.$text-primary;
+
+        &.Mui-focused {
+          border-color: colors.$error-main;
+        }
+      }
+    }
+
+    &.withLabel {
+      margin-top: 16px;
     }
   }
 }

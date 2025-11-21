@@ -4,6 +4,7 @@ import { Checkbox } from '../../common/components/Checkbox/Checkbox';
 import { Dialog } from '../../common/components/Dialog/Dialog';
 import { Dropdown } from '../../common/components/Dropdown/Dropdown';
 import { Input } from '../../common/components/Input/Input';
+import { LoginForm } from '../../common/components/LoginForm/LoginForm';
 import { Navigation } from '../../common/components/Navigation/Navigation';
 import { RadioButton } from '../../common/components/RadioButton/RadioButton';
 import { ECheckboxType } from '../../common/types/checkbox.types';
@@ -35,6 +36,7 @@ function MasterPage() {
             <Dialog open={false} onClose={() => {}} />
             <Input />
             <RadioButton />
+            <LoginForm />
           </>
         </Container>
       </Box>
