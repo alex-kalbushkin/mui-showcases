@@ -1,13 +1,15 @@
+@use '../../styles/colors.variables' as colors;
+
 .customButton {
   &.navigation {
-    color: #ffffff;
+    color: colors.$text-primary;
     text-transform: none;
     font-weight: 400;
     padding: 8px 16px;
     min-width: auto;
 
     &:hover {
-      background-color: rgba(255, 255, 255, 0.08);
+      background-color: colors.$hover-overlay-light;
     }
   }
 
@@ -17,7 +19,7 @@
     padding: 10px 24px;
 
     &:hover {
-      background-color: #1565c0;
+      background-color: colors.$primary-dark;
     }
   }
 
@@ -34,15 +36,15 @@
   }
 
   &.dark {
-    background-color: #1e1e1e;
-    color: #ffffff;
+    background-color: colors.$background-paper;
+    color: colors.$text-primary;
     text-transform: none;
     font-weight: 500;
-    border: 1px solid rgba(255, 255, 255, 0.23);
+    border: 1px solid colors.$border-default;
 
     &:hover {
-      background-color: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.5);
+      background-color: colors.$hover-overlay-light;
+      border-color: colors.$border-hover;
     }
   }
 

@@ -4,6 +4,7 @@ import {
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 
+import { HOVER_OVERLAY_LIGHT } from '../../../../styles/colors.constants';
 import styles from '../../Dialog.module.scss';
 
 interface IDialogTitleProps {
@@ -28,7 +29,7 @@ export const DialogTitle = ({
           sx={{
             color: (theme) => theme.palette.text.primary,
             '&:hover': {
-              backgroundColor: 'rgba(255, 255, 255, 0.08)',
+              backgroundColor: HOVER_OVERLAY_LIGHT,
             },
           }}
         >

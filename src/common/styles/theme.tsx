@@ -2,12 +2,26 @@ import {
   createTheme,
   type SimplePaletteColorOptions,
 } from '@mui/material/styles';
+import {
+  PRIMARY_MAIN,
+  PRIMARY_LIGHT,
+  PRIMARY_DARK,
+  PRIMARY_CONTRAST_TEXT,
+  BACKGROUND_DEFAULT,
+  BACKGROUND_PAPER,
+  TEXT_PRIMARY,
+  TEXT_SECONDARY,
+  BORDER_DEFAULT,
+  BORDER_HOVER,
+  HOVER_OVERLAY_LIGHT,
+  HOVER_OVERLAY_DARK,
+} from './colors.constants';
 
 const PRIMARY_COLOR: SimplePaletteColorOptions = {
-  main: '#1976d2',
-  light: '#42a5f5',
-  dark: '#1565c0',
-  contrastText: '#ffffff',
+  main: PRIMARY_MAIN,
+  light: PRIMARY_LIGHT,
+  dark: PRIMARY_DARK,
+  contrastText: PRIMARY_CONTRAST_TEXT,
 };
 
 export const theme = createTheme({
@@ -15,12 +29,12 @@ export const theme = createTheme({
     primary: PRIMARY_COLOR,
     mode: 'dark',
     background: {
-      default: '#121212',
-      paper: '#1e1e1e',
+      default: BACKGROUND_DEFAULT,
+      paper: BACKGROUND_PAPER,
     },
     text: {
-      primary: '#ffffff',
-      secondary: 'rgba(255, 255, 255, 0.7)',
+      primary: TEXT_PRIMARY,
+      secondary: TEXT_SECONDARY,
     },
   },
 
@@ -66,18 +80,18 @@ export const theme = createTheme({
     MuiButton: {
       styleOverrides: {
         root: {
-          color: '#ffffff',
+          color: TEXT_PRIMARY,
           padding: 6,
           boxSizing: 'border-box',
           minWidth: 0,
         },
         outlined: {
           padding: 6,
-          borderColor: '#ffffff',
-          color: '#ffffff',
+          borderColor: TEXT_PRIMARY,
+          color: TEXT_PRIMARY,
           '&:hover': {
-            borderColor: '#ffffff',
-            backgroundColor: 'rgba(255, 255, 255, 0.08)',
+            borderColor: TEXT_PRIMARY,
+            backgroundColor: HOVER_OVERLAY_LIGHT,
           },
         },
         sizeSmall: {
@@ -86,10 +100,10 @@ export const theme = createTheme({
           padding: 4,
         },
         containedPrimary: {
-          color: '#ffffff',
-          backgroundColor: '#1976d2',
+          color: TEXT_PRIMARY,
+          backgroundColor: PRIMARY_MAIN,
           '&:hover': {
-            backgroundColor: '#1565c0',
+            backgroundColor: PRIMARY_DARK,
           },
         },
       },
@@ -98,12 +112,12 @@ export const theme = createTheme({
     MuiToggleButton: {
       styleOverrides: {
         root: {
-          color: 'rgba(255, 255, 255, 0.7)',
+          color: TEXT_SECONDARY,
           '&.Mui-selected': {
-            color: '#ffffff',
-            backgroundColor: '#1976d2',
+            color: TEXT_PRIMARY,
+            backgroundColor: PRIMARY_MAIN,
             '&:hover': {
-              backgroundColor: '#1565c0',
+              backgroundColor: PRIMARY_DARK,
             },
           },
         },
@@ -125,22 +139,22 @@ export const theme = createTheme({
     MuiOutlinedInput: {
       styleOverrides: {
         root: {
-          color: '#ffffff',
+          color: TEXT_PRIMARY,
           '& .MuiOutlinedInput-notchedOutline': {
-            borderColor: 'rgba(255, 255, 255, 0.23)',
+            borderColor: BORDER_DEFAULT,
           },
           '&:hover .MuiOutlinedInput-notchedOutline': {
-            borderColor: 'rgba(255, 255, 255, 0.5)',
+            borderColor: BORDER_HOVER,
           },
           '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-            borderColor: '#1976d2',
+            borderColor: PRIMARY_MAIN,
           },
         },
         input: {
           height: '1.1876em',
           paddingTop: 14,
           paddingBottom: 14,
-          color: '#ffffff',
+          color: TEXT_PRIMARY,
         },
         multiline: {
           paddingTop: 14,
@@ -199,9 +213,9 @@ export const theme = createTheme({
     MuiRadio: {
       styleOverrides: {
         root: {
-          color: 'rgba(255, 255, 255, 0.7)',
+          color: TEXT_SECONDARY,
           '&.Mui-checked': {
-            color: '#1976d2',
+            color: PRIMARY_MAIN,
           },
         },
       },
@@ -209,9 +223,9 @@ export const theme = createTheme({
     MuiCheckbox: {
       styleOverrides: {
         root: {
-          color: 'rgba(255, 255, 255, 0.7)',
+          color: TEXT_SECONDARY,
           '&.Mui-checked': {
-            color: '#1976d2',
+            color: PRIMARY_MAIN,
           },
         },
       },
@@ -219,16 +233,16 @@ export const theme = createTheme({
     MuiSwitch: {
       styleOverrides: {
         switchBase: {
-          color: 'rgba(255, 255, 255, 0.7)',
+          color: TEXT_SECONDARY,
           '&.Mui-checked': {
-            color: '#1976d2',
+            color: PRIMARY_MAIN,
           },
           '&.Mui-checked + .MuiSwitch-track': {
-            backgroundColor: '#1976d2',
+            backgroundColor: PRIMARY_MAIN,
           },
         },
         track: {
-          backgroundColor: 'rgba(255, 255, 255, 0.3)',
+          backgroundColor: HOVER_OVERLAY_DARK,
         },
       },
     },
@@ -236,31 +250,31 @@ export const theme = createTheme({
     MuiAccordionSummary: {
       styleOverrides: {
         expandIconWrapper: {
-          color: '#ffffff',
+          color: TEXT_PRIMARY,
         },
       },
     },
     MuiPaper: {
       styleOverrides: {
         root: {
-          backgroundColor: '#1e1e1e',
-          color: '#ffffff',
+          backgroundColor: BACKGROUND_PAPER,
+          color: TEXT_PRIMARY,
         },
       },
     },
     MuiCard: {
       styleOverrides: {
         root: {
-          backgroundColor: '#1e1e1e',
-          color: '#ffffff',
+          backgroundColor: BACKGROUND_PAPER,
+          color: TEXT_PRIMARY,
         },
       },
     },
     MuiAlert: {
       styleOverrides: {
         standardInfo: {
-          backgroundColor: '#1976d2',
-          color: '#ffffff',
+          backgroundColor: PRIMARY_MAIN,
+          color: TEXT_PRIMARY,
         },
       },
     },
@@ -268,8 +282,8 @@ export const theme = createTheme({
       styleOverrides: {
         paper: {
           overflowY: 'hidden',
-          backgroundColor: '#1e1e1e',
-          color: '#ffffff',
+          backgroundColor: BACKGROUND_PAPER,
+          color: TEXT_PRIMARY,
         },
       },
     },

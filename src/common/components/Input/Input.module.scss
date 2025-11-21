@@ -1,3 +1,5 @@
+@use '../../styles/colors.variables' as colors;
+
 .customInput {
   &.small {
     .MuiInputBase-input {
@@ -17,15 +19,15 @@
 
   &.filled {
     .MuiFilledInput-root {
-      background-color: #1e1e1e;
-      color: #ffffff;
+      background-color: colors.$background-paper;
+      color: colors.$text-primary;
 
       &:hover {
-        background-color: rgba(255, 255, 255, 0.08);
+        background-color: colors.$hover-overlay-light;
       }
 
       &.Mui-focused {
-        background-color: rgba(255, 255, 255, 0.12);
+        background-color: colors.$hover-overlay-medium;
       }
     }
   }
@@ -34,18 +36,18 @@
     .MuiOutlinedInput-root,
     .MuiFilledInput-root,
     .MuiInput-root {
-      color: #ffffff;
+      color: colors.$text-primary;
 
       &.Mui-focused {
-        border-color: #1976d2;
+        border-color: colors.$primary-main;
       }
     }
 
     .MuiInputLabel-root {
-      color: rgba(255, 255, 255, 0.7);
+      color: colors.$text-secondary;
 
       &.Mui-focused {
-        color: #1976d2;
+        color: colors.$primary-main;
       }
     }
   }
@@ -54,18 +56,18 @@
     .MuiOutlinedInput-root,
     .MuiFilledInput-root,
     .MuiInput-root {
-      color: #ffffff;
+      color: colors.$text-primary;
 
       &.Mui-focused {
-        border-color: #42a5f5;
+        border-color: colors.$primary-light;
       }
     }
 
     .MuiInputLabel-root {
-      color: rgba(255, 255, 255, 0.7);
+      color: colors.$text-secondary;
 
       &.Mui-focused {
-        color: #42a5f5;
+        color: colors.$primary-light;
       }
     }
   }
@@ -74,18 +76,18 @@
     .MuiOutlinedInput-root,
     .MuiFilledInput-root,
     .MuiInput-root {
-      color: #ffffff;
+      color: colors.$text-primary;
 
       &.Mui-focused {
-        border-color: #d32f2f;
+        border-color: colors.$error-main;
       }
     }
 
     .MuiInputLabel-root {
-      color: rgba(255, 255, 255, 0.7);
+      color: colors.$text-secondary;
 
       &.Mui-focused {
-        color: #d32f2f;
+        color: colors.$error-main;
       }
     }
   }
@@ -100,11 +102,11 @@
   min-width: 120px;
 
   .inputLabel {
-    color: rgba(255, 255, 255, 0.7);
+    color: colors.$text-secondary;
     font-size: 0.875rem;
 
     &.Mui-focused {
-      color: #1976d2;
+      color: colors.$primary-main;
     }
   }
 }

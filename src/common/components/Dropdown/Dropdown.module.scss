@@ -1,3 +1,5 @@
+@use '../../styles/colors.variables' as colors;
+
 .customDropdown {
   &.small {
     padding: 4px 12px;
@@ -12,77 +14,77 @@
   }
 
   &.outlined {
-    color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.23);
+    color: colors.$text-primary;
+    border-color: colors.$border-default;
 
     &:hover {
-      border-color: rgba(255, 255, 255, 0.5);
+      border-color: colors.$border-hover;
     }
 
     &.Mui-focused {
-      border-color: #1976d2;
+      border-color: colors.$primary-main;
     }
   }
 
   &.filled {
-    background-color: #1e1e1e;
-    color: #ffffff;
+    background-color: colors.$background-paper;
+    color: colors.$text-primary;
 
     &:hover {
-      background-color: rgba(255, 255, 255, 0.08);
+      background-color: colors.$hover-overlay-light;
     }
 
     &.Mui-focused {
-      background-color: rgba(255, 255, 255, 0.12);
+      background-color: colors.$hover-overlay-medium;
     }
   }
 
   &.standard {
-    color: #ffffff;
-    border-bottom-color: rgba(255, 255, 255, 0.23);
+    color: colors.$text-primary;
+    border-bottom-color: colors.$border-default;
 
     &:hover {
-      border-bottom-color: rgba(255, 255, 255, 0.5);
+      border-bottom-color: colors.$border-hover;
     }
 
     &.Mui-focused {
-      border-bottom-color: #1976d2;
+      border-bottom-color: colors.$primary-main;
     }
   }
 
   &.primary {
-    color: #ffffff;
+    color: colors.$text-primary;
 
     &.Mui-focused {
-      border-color: #1976d2;
+      border-color: colors.$primary-main;
     }
 
     .MuiSelect-icon {
-      color: rgba(255, 255, 255, 0.7);
+      color: colors.$text-secondary;
     }
   }
 
   &.secondary {
-    color: #ffffff;
+    color: colors.$text-primary;
 
     &.Mui-focused {
-      border-color: #42a5f5;
+      border-color: colors.$primary-light;
     }
 
     .MuiSelect-icon {
-      color: rgba(255, 255, 255, 0.7);
+      color: colors.$text-secondary;
     }
   }
 
   &.error {
-    color: #ffffff;
+    color: colors.$text-primary;
 
     &.Mui-focused {
-      border-color: #d32f2f;
+      border-color: colors.$error-main;
     }
 
     .MuiSelect-icon {
-      color: rgba(255, 255, 255, 0.7);
+      color: colors.$text-secondary;
     }
   }
 
@@ -96,11 +98,11 @@
   min-width: 120px;
 
   .inputLabel {
-    color: rgba(255, 255, 255, 0.7);
+    color: colors.$text-secondary;
     font-size: 0.875rem;
 
     &.Mui-focused {
-      color: #1976d2;
+      color: colors.$primary-main;
     }
   }
 }
