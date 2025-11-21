@@ -3,6 +3,7 @@ import { Button } from '../../common/components/Button/Button';
 import { Checkbox } from '../../common/components/Checkbox/Checkbox';
 import { Dialog } from '../../common/components/Dialog/Dialog';
 import { Dropdown } from '../../common/components/Dropdown/Dropdown';
+import { Input } from '../../common/components/Input/Input';
 import { Navigation } from '../../common/components/Navigation/Navigation';
 import { ECheckboxType } from '../../common/types/checkbox.types';
 
@@ -30,7 +31,8 @@ function MasterPage() {
             <Button>Click me!</Button>
             <Checkbox label='Check me' checkboxType={ECheckboxType.WithLabel} />
             <Dropdown options={[]} />
-            <Dialog open={true} onClose={() => {}} />
+            <Dialog open={false} onClose={() => {}} />
+            <Input />
           </>
         </Container>
       </Box>
