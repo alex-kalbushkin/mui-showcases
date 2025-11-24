@@ -1,4 +1,5 @@
 import { Box } from '@mui/material';
+import classnames from 'classnames';
 import {
   ETransferListColor,
   ETransferListVariant,
@@ -47,16 +48,7 @@ export const TransferList = ({
   } = useTransferListDataService(leftItems, rightItems);
 
   return (
-    <Box
-      className={`${styles.transferList} ${className}`}
-      sx={{
-        display: 'flex',
-        flexDirection: { xs: 'column', sm: 'row' },
-        gap: 2,
-        justifyContent: 'center',
-        alignItems: 'center',
-      }}
-    >
+    <Box className={classnames(styles.transferList, className)}>
       <CustomList
         title={leftTitle}
         items={left}
