@@ -1,0 +1,48 @@
+@use '../../styles/colors.variables' as colors;
+
+.drawerPaper {
+  width: 30%;
+  background-color: colors.$background-paper;
+  color: colors.$text-primary;
+}
+
+.drawerContainer {
+  .drawerHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid colors.$border-divider;
+
+    .titleText {
+      color: colors.$text-primary;
+      font-size: 1.25rem;
+      font-weight: 500;
+      flex: 1;
+    }
+
+    .closeButton {
+      margin-left: auto;
+      padding: 4px;
+    }
+  }
+
+  .drawerContent {
+    padding: 24px;
+    color: colors.$text-primary;
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .drawerActions {
+    padding: 8px 16px;
+    border-top: 1px solid colors.$border-divider;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+
+    button {
+      margin-left: 0;
+    }
+  }
+}
