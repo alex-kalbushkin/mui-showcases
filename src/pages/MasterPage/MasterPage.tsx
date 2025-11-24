@@ -7,9 +7,16 @@ import { Input } from '../../common/components/Input/Input';
 import { LoginForm } from '../../common/components/LoginForm/LoginForm';
 import { Navigation } from '../../common/components/Navigation/Navigation';
 import { RadioButton } from '../../common/components/RadioButton/RadioButton';
+// import { TransferList } from '../../common/components/TransferList/TransferList';
+// import { Table } from '../../common/components/Table/Table';
+// import { useTableService } from '../../common/components/Table/services/useTableService';
 import { ECheckboxType } from '../../common/types/checkbox.types';
 
 function MasterPage() {
+  // const {
+  //   tableData: { headers, rows },
+  // } = useTableService();
+
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
       <Box
@@ -37,6 +44,22 @@ function MasterPage() {
             <Input />
             <RadioButton />
             <LoginForm />
+            {/* <Table columns={headers} rows={rows} /> */}
+
+            {/* <Box sx={{ mt: 4 }}>
+              <Typography variant='h5' sx={{ mb: 2 }}>
+                Transfer List Component Example
+              </Typography>
+              <TransferList
+                transferListSize={ECommonSize.Medium}
+                transferListColor={ETransferListColor.Primary}
+                transferListVariant={ETransferListVariant.Standard}
+                leftTitle='Available Items'
+                rightTitle='Selected Items'
+                leftItems={transferListLeftItems}
+                rightItems={transferListRightItems}
+              />
+            </Box> */}
           </>
         </Container>
       </Box>
