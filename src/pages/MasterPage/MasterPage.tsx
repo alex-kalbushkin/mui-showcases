@@ -8,6 +8,7 @@ import { Dropdown } from '../../common/components/Dropdown/Dropdown';
 import { Input } from '../../common/components/Input/Input';
 import { LoginForm } from '../../common/components/LoginForm/LoginForm';
 import { Navigation } from '../../common/components/Navigation/Navigation';
+import { Footer } from '../../common/components/Footer/Footer';
 import { RadioButton } from '../../common/components/RadioButton/RadioButton';
 // import { TransferList } from '../../common/components/TransferList/TransferList';
 // import { Table } from '../../common/components/Table/Table';
@@ -85,6 +86,8 @@ function MasterPage() {
           </>
         </Container>
       </Box>
+
+      <Footer />
     </Box>
   );
 }
