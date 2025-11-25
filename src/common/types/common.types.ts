@@ -10,3 +10,10 @@ export enum ECommonTheme {
   Dark = 'dark',
   Light = 'light',
 }
+
+export enum ENavigationSectionId {
+  Common = 'common',
+  Login = 'login',
+  Table = 'table',
+  Transfer = 'transfer',
+}

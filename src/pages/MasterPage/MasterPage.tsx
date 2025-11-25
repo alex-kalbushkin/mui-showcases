@@ -4,8 +4,12 @@ import { Footer } from '../../common/components/Footer/Footer';
 import { CommonComponentsBlock } from '../../common/components/CommonComponentsBlock/CommonComponentsBlock';
 import { LoginFormBlock } from '../../common/components/LoginFormBlock/LoginFormBlock';
 import { TableBlock } from '../../common/components/TableBlock/TableBlock';
+import { TransferListBlock } from '../../common/components/TransferListBlock/TransferListBlock';
+import { ENavigationSectionId } from '../../common/types/common.types';
 
 function MasterPage() {
+  const { Common, Login, Table, Transfer } = ENavigationSectionId;
+
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
       <Box
@@ -22,14 +26,25 @@ function MasterPage() {
         sx={{
           flexGrow: 1,
           width: '100%',
+          pt: '64px', // Account for fixed AppBar height
         }}
       >
         <Container maxWidth='lg' sx={{ py: 4 }}>
-          <CommonComponentsBlock />
+          <Box id={Common}>
+            <CommonComponentsBlock />
+          </Box>
 
-          <LoginFormBlock />
+          <Box id={Login}>
+            <LoginFormBlock />
+          </Box>
 
-          <TableBlock />
+          <Box id={Table}>
+            <TableBlock />
+          </Box>
+
+          <Box id={Transfer}>
+            <TransferListBlock />
+          </Box>
         </Container>
       </Box>
 

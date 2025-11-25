@@ -1,0 +1,24 @@
+@use '../../styles/colors.variables' as colors;
+
+.baseComponentsBlock {
+  width: 100%;
+  padding: 24px;
+  background-color: colors.$background-paper;
+  border-radius: 8px;
+  border: 1px solid colors.$border-divider;
+  transition: background-color 0.3s ease;
+  margin: 8px 0;
+
+  .title {
+    color: colors.$text-primary;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  .transferListContainer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}

@@ -1,45 +1,21 @@
 import { AppBar, Box, Toolbar, Typography } from '@mui/material';
-import { useState } from 'react';
 import { Button } from '../Button/Button';
 import { EButtonVariant } from '../../types/button.types';
 import { ECommonSize } from '../../types/common.types';
 import { HOVER_OVERLAY_LIGHT } from '../../styles/colors.constants';
-
-const NAVIGATION_TITLE = 'MUI Components Showcases';
-
-const NAVIGATION_ITEMS: INavigationItem[] = [
-  { label: 'Home', anchor: '#home' },
-  { label: 'Layout', anchor: '#layout' },
-  { label: 'Forms', anchor: '#forms' },
-  { label: 'Data Display', anchor: '#data-display' },
-  { label: 'Feedback', anchor: '#feedback' },
-  { label: 'Theme', anchor: '#theme' },
-];
-
-interface INavigationItem {
-  label: string;
-  anchor: string;
-}
+import { useNavigationService } from './services/useNavigationService';
 
 export const Navigation = () => {
-  const [activeAnchor, setActiveAnchor] = useState<string>(
-    NAVIGATION_ITEMS[0].anchor
-  );
-
-  const handleAnchorClick = (anchor: string) => {
-    return (event: React.MouseEvent<HTMLButtonElement>) => {
-      event.preventDefault();
-      setActiveAnchor(anchor);
-      const element = document.querySelector(anchor);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    };
-  };
+  const {
+    NAVIGATION_TITLE,
+    NAVIGATION_ITEMS,
+    activeAnchor,
+    handleAnchorClick,
+  } = useNavigationService();
 
   return (
     <AppBar
-      position='static'
+      position='fixed'
       sx={{
         boxShadow: 'none',
         backgroundColor: (theme) => theme.palette.background.default,
@@ -84,12 +60,12 @@ export const Navigation = () => {
             justifyContent: 'flex-end',
           }}
         >
-          {NAVIGATION_ITEMS.map((item) => (
+          {NAVIGATION_ITEMS.map(({ anchor, label }) => (
             <Button
-              key={item.anchor}
+              key={anchor}
               buttonVariant={EButtonVariant.Text}
               buttonSize={ECommonSize.Medium}
-              onClick={handleAnchorClick(item.anchor)}
+              onClick={handleAnchorClick(anchor)}
               sx={{
                 margin: 0,
                 textTransform: 'none',
@@ -98,7 +74,7 @@ export const Navigation = () => {
                 minWidth: 'auto',
                 borderRadius: 0,
                 color: (theme) => theme.palette.text.primary,
-                ...(activeAnchor === item.anchor && {
+                ...(activeAnchor === anchor && {
                   backgroundColor: (theme) => theme.palette.background.paper,
                 }),
                 '&:hover': {
@@ -106,7 +82,7 @@ export const Navigation = () => {
                 },
               }}
             >
-              {item.label}
+              {label}
             </Button>
           ))}
         </Box>
