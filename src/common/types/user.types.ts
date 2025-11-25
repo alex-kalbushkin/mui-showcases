@@ -6,7 +6,13 @@ export interface IUserData extends Record<string, unknown> {
   status: string;
 }
 
-export enum EUserType {
-  Individual = 'individual',
-  Business = 'business',
+export enum EUserRole {
+  Admin = 'Admin',
+  Moderator = 'Moderator',
+  User = 'User',
+}
+
+export enum EUserStatus {
+  Active = 'Active',
+  Inactive = 'Inactive',
 }

@@ -3,59 +3,61 @@
 .tableContainer {
   margin: 0;
   width: 100%;
-}
 
-.customTable {
-  &.small {
-    :global(.MuiTableCell-root) {
-      padding: 8px 16px;
-      font-size: 0.8125rem;
-    }
-  }
-
-  &.medium {
-    :global(.MuiTableCell-root) {
-      padding: 16px;
-      font-size: 0.875rem;
-    }
-  }
-
-  &.outlined {
-    :global(.MuiTableCell-root) {
-      border: 1px solid colors.$border-default;
+  .customTable {
+    &.small {
+      :global(.MuiTableCell-root) {
+        padding: 8px 16px;
+        font-size: 0.8125rem;
+      }
     }
 
-    :global(.MuiTableHead .MuiTableCell-root) {
-      border-bottom: 2px solid colors.$border-default;
+    &.medium {
+      :global(.MuiTableCell-root) {
+        padding: 16px;
+        font-size: 0.875rem;
+      }
     }
-  }
 
-  &.stickyHeader {
-    :global(.MuiTableHead) {
-      position: sticky;
-      top: 0;
-      z-index: 1;
+    &.outlined {
+      :global(.MuiTableCell-root) {
+        border: 1px solid colors.$border-default;
+      }
+
+      :global(.MuiTableHead .MuiTableCell-root) {
+        border-bottom: 2px solid colors.$border-default;
+      }
+    }
+
+    &.stickyHeader {
+      :global(.MuiTableHead) {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background-color: colors.$background-paper;
+      }
+    }
+
+    .tableHeadCell {
+      font-weight: 600;
+      color: colors.$text-primary;
       background-color: colors.$background-paper;
     }
+
+    .tableBodyRow {
+      cursor: default;
+
+      &:hover {
+        background-color: colors.$hover-overlay-light;
+      }
+
+      &:nth-of-type(even) {
+        background-color: colors.$hover-overlay-light;
+      }
+
+      .tableBodyCell {
+        color: colors.$text-primary;
+      }
+    }
   }
-}
-
-.tableHeadCell {
-  font-weight: 600;
-  color: colors.$text-primary;
-  background-color: colors.$background-paper;
-}
-
-.tableBodyRow {
-  &:hover {
-    background-color: colors.$hover-overlay-light;
-  }
-
-  &:nth-of-type(even) {
-    background-color: colors.$hover-overlay-light;
-  }
-}
-
-.tableBodyCell {
-  color: colors.$text-primary;
 }

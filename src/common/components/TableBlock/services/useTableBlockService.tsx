@@ -1,13 +1,31 @@
 import Box from '@mui/material/Box';
 import { ITableColumn, ITableRow } from '../../../types/table.types';
-import { IUserData } from '../../../types/user.types';
+import { EUserRole, EUserStatus, IUserData } from '../../../types/user.types';
 import {
   ERROR_MAIN,
   SUCCESS_MAIN,
   TEXT_PRIMARY,
 } from '../../../styles/colors.constants';
 
-export function useTableService() {
+export function useTableBlockService() {
+  const { Admin, Moderator, User } = EUserRole;
+  const { Active, Inactive } = EUserStatus;
+
+  const UserStatus = ({ status }: { status: EUserStatus }) => (
+    <Box
+      component='span'
+      sx={{
+        padding: '4px 8px',
+        borderRadius: '4px',
+        backgroundColor: status === Active ? SUCCESS_MAIN : ERROR_MAIN,
+        color: TEXT_PRIMARY,
+        fontSize: '0.75rem',
+      }}
+    >
+      {status}
+    </Box>
+  );
+
   const tableHeaders: ITableColumn<IUserData>[] = [
     { id: 'id', label: 'ID', minWidth: 50 },
     { id: 'name', label: 'Name', minWidth: 150 },
@@ -19,22 +37,9 @@ export function useTableService() {
       minWidth: 100,
       align: 'center',
       format: (value: unknown) => {
-        const status = String(value ?? '');
+        const status = String(value ?? '') as EUserStatus;
 
-        return (
-          <Box
-            component='span'
-            sx={{
-              padding: '4px 8px',
-              borderRadius: '4px',
-              backgroundColor: status === 'Active' ? SUCCESS_MAIN : ERROR_MAIN,
-              color: TEXT_PRIMARY,
-              fontSize: '0.75rem',
-            }}
-          >
-            {status}
-          </Box>
-        );
+        return <UserStatus status={status} />;
       },
     },
   ];
@@ -46,8 +51,8 @@ export function useTableService() {
         id: 1,
         name: 'John Doe',
         email: 'john.doe@example.com',
-        role: 'Admin',
-        status: 'Active',
+        role: User,
+        status: Active,
       },
     },
     {
@@ -56,8 +61,8 @@ export function useTableService() {
         id: 2,
         name: 'Jane Smith',
         email: 'jane.smith@example.com',
-        role: 'User',
-        status: 'Active',
+        role: Moderator,
+        status: Active,
       },
     },
     {
@@ -66,8 +71,8 @@ export function useTableService() {
         id: 3,
         name: 'Bob Johnson',
         email: 'bob.johnson@example.com',
-        role: 'User',
-        status: 'Inactive',
+        role: User,
+        status: Inactive,
       },
     },
     {
@@ -76,18 +81,18 @@ export function useTableService() {
         id: 4,
         name: 'Alice Williams',
         email: 'alice.williams@example.com',
-        role: 'Moderator',
-        status: 'Active',
+        role: User,
+        status: Inactive,
       },
     },
     {
       id: 5,
       data: {
         id: 5,
-        name: 'Charlie Brown',
-        email: 'charlie.brown@example.com',
-        role: 'User',
-        status: 'Active',
+        name: 'Alex Ka',
+        email: 'alex-ka@example.com',
+        role: Admin,
+        status: Active,
       },
     },
   ];

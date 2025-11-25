@@ -2,14 +2,14 @@ import { useState } from 'react';
 import { EButtonType } from '../../../types/button.types';
 import { IDialogAction } from '../../../types/dialog.types';
 import { IDropdownOption } from '../../../types/dropdown.types';
-import { EUserType } from '../../../types/user.types';
+import { EUserRole } from '../../../types/user.types';
 
 export function useLoginFormService() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [country, setCountry] = useState('');
-  const [userType, setUserType] = useState<EUserType>(EUserType.Individual);
+  const [userType, setUserType] = useState<EUserRole>(EUserRole.User);
   const [rememberMe, setRememberMe] = useState(false);
 
   const [emailError, setEmailError] = useState('');

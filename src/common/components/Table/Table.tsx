@@ -88,6 +88,7 @@ export const Table = <
             ))}
           </TableRow>
         </TableHead>
+
         <TableBody>
           {rows.map((row) => (
             <TableRow hover key={row.id} className={styles.tableBodyRow}>
