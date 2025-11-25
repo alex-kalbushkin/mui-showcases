@@ -5,3 +5,8 @@ export interface IUserData extends Record<string, unknown> {
   role: string;
   status: string;
 }
+
+export enum EUserType {
+  Individual = 'individual',
+  Business = 'business',
+}

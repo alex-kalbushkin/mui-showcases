@@ -1,59 +1,52 @@
 import { Box, Paper } from '@mui/material';
-import { useState } from 'react';
-import { Button } from '../Button/Button';
 import { Checkbox } from '../Checkbox/Checkbox';
 import { Dialog } from '../Dialog/Dialog';
-import { Dropdown, IDropdownOption } from '../Dropdown/Dropdown';
+import { Dropdown } from '../Dropdown/Dropdown';
 import { Input } from '../Input/Input';
-import { RadioButton } from '../RadioButton/RadioButton';
-import { EButtonType } from '../../types/button.types';
 import { ECheckboxType } from '../../types/checkbox.types';
-import {
-  EDialogSize,
-  EDialogType,
-  IDialogAction,
-} from '../../types/dialog.types';
+import { EDialogSize, EDialogType } from '../../types/dialog.types';
 import { EDropdownType } from '../../types/dropdown.types';
 import { EInputType } from '../../types/input.types';
-import { ERadioButtonType } from '../../types/radioButton.types';
 import { ECommonSize } from '../../types/common.types';
+import { LoginButton } from './components/LoginButton/LoginButton';
+import { Password } from './components/Password/Password';
+import { UserType } from './components/UserType/UserType';
+import { useLoginFormService } from './services/useLoginFormService';
 
 export const LoginForm = () => {
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [country, setCountry] = useState('');
-  const [userType, setUserType] = useState('individual');
-  const [rememberMe, setRememberMe] = useState(false);
+  const { Medium } = ECommonSize;
 
-  const countryOptions: IDropdownOption[] = [
-    { value: 'us', label: 'United States' },
-    { value: 'uk', label: 'United Kingdom' },
-    { value: 'ca', label: 'Canada' },
-    { value: 'au', label: 'Australia' },
-  ];
-
-  const handleLogin = () => {
-    setIsDialogOpen(true);
-  };
-
-  const handleCloseDialog = () => {
-    setIsDialogOpen(false);
-  };
-
-  const dialogActions: IDialogAction[] = [
-    {
-      title: 'Close',
-      buttonType: EButtonType.Common,
-      onClick: handleCloseDialog,
-    },
-  ];
+  const {
+    isDialogOpen,
+    email,
+    password,
+    country,
+    userType,
+    rememberMe,
+    showPassword,
+    emailError,
+    passwordError,
+    countryOptions,
+    isFormValid,
+    dialogActions,
+    handleEmailChange,
+    handleEmailBlur,
+    handlePasswordChange,
+    handlePasswordBlur,
+    handleTogglePasswordVisibility,
+    handleLogin,
+    handleCloseDialog,
+    setCountry,
+    setRememberMe,
+    setUserType,
+  } = useLoginFormService();
 
   return (
     <>
       <Paper
         sx={{
           padding: 4,
+          width: 450,
           maxWidth: 500,
           margin: '0 auto',
           backgroundColor: (theme) => theme.palette.background.paper,
@@ -71,21 +64,25 @@ export const LoginForm = () => {
             inputType={EInputType.WithLabel}
             label='Email'
             placeholder='Enter your email'
+            tooltip='Enter your email'
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={handleEmailChange}
+            onBlur={handleEmailBlur}
+            error={!!emailError}
+            helperText={emailError}
             inputSize={ECommonSize.Medium}
+            required
             fullWidth
           />
 
-          <Input
-            inputType={EInputType.WithLabel}
-            label='Password'
-            placeholder='Enter your password'
-            type='password'
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            inputSize={ECommonSize.Medium}
-            fullWidth
+          <Password
+            isFormValid={isFormValid}
+            showPassword={showPassword}
+            password={password}
+            handlePasswordChange={handlePasswordChange}
+            handlePasswordBlur={handlePasswordBlur}
+            passwordError={passwordError}
+            handleTogglePasswordVisibility={handleTogglePasswordVisibility}
           />
 
           <Dropdown
@@ -95,39 +92,11 @@ export const LoginForm = () => {
             options={countryOptions}
             value={country}
             onChange={(e) => setCountry(e.target.value as string)}
-            dropdownSize={ECommonSize.Medium}
+            dropdownSize={Medium}
             fullWidth
           />
 
-          <Box
-            sx={{
-              display: 'flex',
-              gap: 2,
-            }}
-          >
-            <RadioButton
-              radioButtonType={ERadioButtonType.WithLabel}
-              label='Individual'
-              name='userType'
-              checked={userType === 'individual'}
-              onChange={(_, checked) => {
-                if (checked) {
-                  setUserType('individual');
-                }
-              }}
-            />
-            <RadioButton
-              radioButtonType={ERadioButtonType.WithLabel}
-              label='Business'
-              name='userType'
-              checked={userType === 'business'}
-              onChange={(_, checked) => {
-                if (checked) {
-                  setUserType('business');
-                }
-              }}
-            />
-          </Box>
+          <UserType userType={userType} setUserType={setUserType} />
 
           <Checkbox
             checkboxType={ECheckboxType.WithLabel}
@@ -136,22 +105,7 @@ export const LoginForm = () => {
             onChange={(_, checked) => setRememberMe(checked)}
           />
 
-          <Box
-            sx={{
-              display: 'flex',
-              justifyContent: 'flex-end',
-              marginTop: 2,
-            }}
-          >
-            <Button
-              buttonType={EButtonType.Common}
-              buttonSize={ECommonSize.Medium}
-              tooltip='Login!'
-              onClick={handleLogin}
-            >
-              Login
-            </Button>
-          </Box>
+          <LoginButton isFormValid={isFormValid} handleLogin={handleLogin} />
         </Box>
       </Paper>
 
@@ -160,9 +114,10 @@ export const LoginForm = () => {
         onClose={handleCloseDialog}
         dialogSize={EDialogSize.Small}
         dialogType={EDialogType.Confirmation}
-        contentText="You're successfully logged in"
+        contentText={`You are successfully logged in as ${email}`}
         actions={dialogActions}
         showCloseButton={false}
+        disableRestoreFocus
       />
     </>
   );

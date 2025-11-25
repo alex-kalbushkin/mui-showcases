@@ -23,3 +23,9 @@ export type TDropdownChangeEvent =
         name: string;
       };
     });
+
+export interface IDropdownOption {
+  value: string | number;
+  label: string;
+  disabled?: boolean;
+}

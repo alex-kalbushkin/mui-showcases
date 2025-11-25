@@ -2,6 +2,7 @@ import { Box, Container } from '@mui/material';
 import { Navigation } from '../../common/components/Navigation/Navigation';
 import { Footer } from '../../common/components/Footer/Footer';
 import { CommonComponentsBlock } from '../../common/components/CommonComponentsBlock/CommonComponentsBlock';
+import { LoginFormBlock } from '../../common/components/LoginFormBlock/LoginFormBlock';
 
 function MasterPage() {
   return (
@@ -24,6 +25,8 @@ function MasterPage() {
       >
         <Container maxWidth='lg' sx={{ py: 4 }}>
           <CommonComponentsBlock />
+
+          <LoginFormBlock />
         </Container>
       </Box>
 

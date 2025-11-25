@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ECommonTheme } from '../../../types/common.types';
-import { IDropdownOption } from '../../Dropdown/Dropdown';
+import { IDropdownOption } from '../../../types/dropdown.types';
 
 export function useCommonComponentsService() {
   const { Dark } = ECommonTheme;

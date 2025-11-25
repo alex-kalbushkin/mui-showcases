@@ -11,19 +11,14 @@ import {
   EDropdownColor,
   EDropdownType,
   EDropdownVariant,
+  IDropdownOption,
   TDropdownChangeEvent,
 } from '../../types/dropdown.types';
 import { ETooltipPlacement } from '../../types/tooltip.types';
 import { TooltipWithChild } from '../TooltipWithChild/TooltipWithChild';
-
-import styles from './Dropdown.module.scss';
 import { ECommonSize, TSmallOrMediumSize } from '../../types/common.types';
 
-export interface IDropdownOption {
-  value: string | number;
-  label: string;
-  disabled?: boolean;
-}
+import styles from './Dropdown.module.scss';
 
 interface IDropdownProps
   extends Omit<MuiSelectProps, 'size' | 'variant' | 'color'> {
