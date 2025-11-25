@@ -6,7 +6,7 @@ import {
   InputLabel,
 } from '@mui/material';
 import classnames from 'classnames';
-import { ReactNode } from 'react';
+import { ReactNode, useState } from 'react';
 import {
   EDropdownColor,
   EDropdownType,
@@ -58,6 +58,10 @@ export const Dropdown = ({
   additionalChangeHandler,
   ...muiProps
 }: IDropdownProps) => {
+  const [internalValue, setInternalValue] = useState<string>('');
+  const isControlled = muiProps.value !== undefined;
+  const value = isControlled ? muiProps.value ?? '' : internalValue;
+
   const { Small, Medium } = ECommonSize;
   const { Outlined, Filled, Standard } = EDropdownVariant;
   const { Primary, Secondary, Error } = EDropdownColor;
@@ -103,12 +107,19 @@ export const Dropdown = ({
           variant={dropdownVariant}
           color={dropdownColor}
           size={dropdownSize}
+          value={value}
           className={classnames(
             styles.customDropdown,
             dropdownCalculatedClassnames,
             className
           )}
           onChange={(event, child) => {
+            const newValue = event.target.value as string;
+
+            if (!isControlled) {
+              setInternalValue(newValue);
+            }
+
             muiProps.onChange?.(event, child);
             additionalChangeHandler?.(event, child);
           }}

@@ -5,3 +5,8 @@ export enum ECommonSize {
 }
 
 export type TSmallOrMediumSize = Exclude<ECommonSize, ECommonSize.Large>;
+
+export enum ECommonTheme {
+  Dark = 'dark',
+  Light = 'light',
+}

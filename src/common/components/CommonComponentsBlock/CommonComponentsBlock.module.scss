@@ -1,0 +1,62 @@
+@use '../../styles/colors.variables' as colors;
+
+.baseComponentsBlock {
+  width: 100%;
+  padding: 24px;
+  background-color: colors.$background-paper;
+  border-radius: 8px;
+  border: 1px solid colors.$border-divider;
+  transition: background-color 0.3s ease;
+
+  &.lightBackground {
+    background-color: colors.$hover-overlay-medium;
+  }
+
+  .title {
+    color: colors.$text-primary;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  .componentsGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+
+    @media (min-width: 600px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 960px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .componentItem {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      :global(.MuiFormControl-root) {
+        margin-bottom: 10px;
+      }
+
+      .componentLabel {
+        color: colors.$text-secondary;
+        font-weight: 500;
+        font-size: 0.875rem;
+      }
+
+      .buttonGroup {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 22px;
+        align-items: center;
+
+        :global(.MuiButton-root):first-child {
+          margin-bottom: 60px;
+        }
+      }
+    }
+  }
+}

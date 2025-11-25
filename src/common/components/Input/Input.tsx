@@ -59,6 +59,11 @@ export const Input = ({
     [styles.withLabel]: inputType === WithLabel,
   };
 
+  const handleChange = (event: TInputChangeEvent) => {
+    muiProps.onChange?.(event);
+    additionalChangeHandler?.(event);
+  };
+
   return (
     <FormControl
       className={styles.formControl}
@@ -76,6 +81,7 @@ export const Input = ({
           variant={inputVariant}
           color={inputColor}
           size={inputSize}
+          fullWidth
           label={label && inputType === WithLabel ? label : undefined}
           placeholder={placeholder}
           className={classnames(
@@ -83,10 +89,7 @@ export const Input = ({
             inputCalculatedClassnames,
             className
           )}
-          onChange={(event) => {
-            muiProps.onChange?.(event);
-            additionalChangeHandler?.(event);
-          }}
+          onChange={handleChange}
         />
       </TooltipWithChild>
     </FormControl>
